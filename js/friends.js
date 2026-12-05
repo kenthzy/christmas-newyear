@@ -41,9 +41,9 @@ May this piece of cloth accompany you in the lifestyle you choose and through ev
   "P5aB1kiG3o": {
     name: "Azzy",
     ticketNo: "305",
-    note: `For the girl who heals her inner child,
+    note: `For the girl who’s giving her inner child the love she deserves,
 
-May this little gift contribute to that journey.`,
+May this little gift add a bit of joy to your otherwise busy days.`,
     song: {
       title: "Non-Stop - Hamilton",
       url: "https://open.spotify.com/track/7qfoq1JFKBUEIvhqOHzuqX?si=a6622447e6304db8",
