@@ -17,7 +17,7 @@ const FRIENDS = {
     ticketNo: "482",
     note: `For someone who's always one call away, proves himself through actions, and never stops grinding.
 
-Here's a little something for your everyday adventures. May every small step bring you closer to the bigger things you're working for.
+May every small step bring you closer to the bigger things you're working for.
 
 Keep going!`,
     song: {
@@ -31,7 +31,7 @@ Keep going!`,
     ticketNo: "719",
     note: `For the guy who knows how to have fun and live life to the fullest.
 
-Your reliability and dedication are qualities worth appreciating. Here's a little something to accompany you on your journey toward a healthier, happier you.`,
+May this piece of cloth accompany you in the lifestyle you choose and through every race you take, all the way to the finish line.`,
     song: {
       title: "Unwritten - Natasha Bedingfield",
       url: "https://open.spotify.com/track/3U5JVgI2x4rDyHGObzJfNf?si=c3f00396a0364113",
@@ -43,9 +43,7 @@ Your reliability and dedication are qualities worth appreciating. Here's a littl
     ticketNo: "305",
     note: `For the girl who heals her inner child,
 
-May this little gift contribute to that journey.
-
-And for the woman who’s always prepared, here’s something to keep your hair in place while you take a moment to care for yourself.`,
+May this little gift contribute to that journey.`,
     song: {
       title: "Non-Stop - Hamilton",
       url: "https://open.spotify.com/track/7qfoq1JFKBUEIvhqOHzuqX?si=a6622447e6304db8",
