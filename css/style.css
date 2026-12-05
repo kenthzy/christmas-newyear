@@ -1,0 +1,455 @@
+/* =========================================================
+   8-BIT CHRISTMAS TICKET: pixel-art styles (mobile-first)
+   ========================================================= */
+:root {
+  --navy: #0b1033;
+  --navy-2: #1a2260;
+  --gold: #ffd23f;
+  --gold-dark: #c99a12;
+  --cream: #fff4d6;
+  --cream-dark: #e8d6a8;
+  --red: #e43b44;
+  --green: #1f8a4c;
+  --ink: #2b1d14;
+  --white: #ffffff;
+  --px: 4px; /* one "pixel" */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--navy);
+  color: var(--white);
+  font-family: "VT323", monospace;
+  -webkit-font-smoothing: none;
+  -webkit-tap-highlight-color: transparent;
+  image-rendering: pixelated;
+}
+
+body {
+  /* pixel "stars" dithering in the sky */
+  background:
+    radial-gradient(var(--navy-2) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(var(--navy) 0%, #141b4d 100%);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+[hidden] { display: none !important; }
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  image-rendering: pixelated;
+  transition: opacity 0.6s steps(4);
+}
+#snow.off { opacity: 0; }
+
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    16px
+    max(24px, env(safe-area-inset-bottom));
+}
+
+.screen {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* ---------- reusable chunky pixel border ---------- */
+.pixel-border {
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--bc),
+    0 var(--px) 0 0 var(--bc),
+    calc(var(--px) * -1) 0 0 0 var(--bc),
+    var(--px) 0 0 0 var(--bc);
+}
+
+/* ================= TICKET SCREEN ================= */
+.ticket-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sprites {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+}
+.sprite { width: 28px; height: auto; display: block; }
+.sprite:first-child { width: 32px; }
+
+.top-label {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 0 var(--red);
+}
+
+.ticket {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 112 / 64;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  display: block;
+  animation: float 1.6s steps(2) infinite;
+  filter: drop-shadow(0 0 0 var(--ink)) drop-shadow(6px 6px 0 rgba(0, 0, 0, 0.5));
+}
+
+.ticket-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.ticket-content {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* left stub aligned to SVG x: 7..23, y: 7..57 */
+.ticket-stub {
+  position: absolute;
+  left: 6.25%;
+  top: 10.94%;
+  width: 14.28%;
+  height: 78.12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stub-serial {
+  writing-mode: vertical-rl;
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(8px, 2.5vw, 10px);
+  letter-spacing: 2px;
+  color: var(--ink);
+  text-shadow: 1px 1px 0 rgba(255, 240, 184, 0.7);
+  white-space: nowrap;
+}
+
+/* right main panel aligned to SVG x: 35..105, y: 6..58 */
+.ticket-main {
+  position: absolute;
+  left: 31.25%;
+  top: 9.375%;
+  width: 62.5%;
+  height: 81.25%;
+  display: grid;
+  grid-template-rows: 10fr 4fr 24fr 4fr 10fr;
+  align-items: center;
+  justify-items: center;
+}
+
+.ticket-top-strip {
+  grid-row: 1;
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(6px, 1.75vw, 7.5px);
+  color: var(--ink);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.ticket-banner {
+  grid-row: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 6px;
+}
+
+.t-line {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(9px, 2.8vw, 11.5px);
+  line-height: 1.2;
+  color: var(--white);
+  text-align: center;
+  text-shadow: 2px 2px 0 var(--ink);
+  white-space: nowrap;
+}
+
+.t-sub {
+  font-size: clamp(8px, 2.4vw, 10px);
+  color: var(--gold);
+}
+
+.t-words {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ticket-bottom-strip {
+  grid-row: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(9px, 2.8vw, 11.5px);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.name-star {
+  color: var(--red);
+  font-size: 0.85em;
+}
+
+.ticket:active { transform: translate(2px, 2px); }
+.ticket:focus-visible { outline: 4px dashed var(--white); outline-offset: 10px; }
+
+.press-start {
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  color: var(--white);
+}
+.blink { animation: blink 1s steps(1) infinite; color: var(--gold); }
+
+/* breaking ticket */
+.ticket.breaking {
+  animation: shake 0.4s steps(4) 1, shatter 0.6s 0.4s steps(6) forwards;
+}
+
+/* ================= PAPER SCREEN ================= */
+.paper {
+  --bc: var(--ink);
+  position: relative;
+  width: 100%;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 20px 18px 26px;
+  box-shadow:
+    0 -4px 0 0 var(--ink),
+    0 4px 0 0 var(--ink),
+    -4px 0 0 0 var(--ink),
+    4px 0 0 0 var(--ink),
+    inset 0 -6px 0 0 var(--cream-dark),
+    inset 4px 0 0 0 #fffbea,
+    8px 12px 0 0 rgba(0, 0, 0, 0.45);
+  /* faint pixel ruled lines */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 27px,
+    rgba(43, 29, 20, 0.08) 27px 29px
+  );
+  background-position: 0 50px;
+}
+
+.paper.unroll { animation: unroll 0.9s steps(9) both; }
+
+.paper-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  color: var(--red);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 4px dashed var(--ink);
+}
+.mail-icon {
+  width: 22px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.note {
+  font-size: 23px;
+  line-height: 28px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  min-height: 160px;
+}
+.note.typing::after {
+  content: "▌";
+  animation: blink 0.6s steps(1) infinite;
+}
+
+.signature {
+  margin-top: 16px;
+  text-align: right;
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  color: var(--red);
+  opacity: 0;
+}
+.signature.show { animation: pop 0.4s steps(4) forwards; }
+
+.skip-hint {
+  position: absolute;
+  bottom: 6px;
+  right: 12px;
+  font-size: 16px;
+  color: #9a8462;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- retro game button ---------- */
+.pixel-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-decoration: none;
+  background: var(--green);
+  color: var(--white);
+  padding: 16px 14px 14px;
+  box-shadow:
+    0 -4px 0 0 var(--ink),
+    0 4px 0 0 var(--ink),
+    -4px 0 0 0 var(--ink),
+    4px 0 0 0 var(--ink),
+    inset 0 -6px 0 0 #135c31,
+    inset 0 4px 0 0 #3fbf73,
+    0 10px 0 0 var(--ink);
+  transform: translateY(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.pixel-btn.show {
+  animation: pop 0.4s steps(4) forwards;
+  pointer-events: auto;
+}
+.pixel-btn:active {
+  transform: translateY(6px);
+  box-shadow:
+    0 -4px 0 0 var(--ink),
+    0 4px 0 0 var(--ink),
+    -4px 0 0 0 var(--ink),
+    4px 0 0 0 var(--ink),
+    inset 0 -6px 0 0 #135c31,
+    inset 0 4px 0 0 #3fbf73;
+}
+.btn-label {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+.btn-sub { font-size: 20px; color: var(--gold); text-align: center; }
+
+.text-btn {
+  background: none;
+  border: 0;
+  color: #9aa3d6;
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  padding: 10px;
+  cursor: pointer;
+  opacity: 0;
+}
+.text-btn.show { animation: pop 0.4s 0.2s steps(4) forwards; }
+
+/* ---------- music toggle (top-right) ---------- */
+.music-btn {
+  position: fixed;
+  z-index: 10;
+  top: max(12px, env(safe-area-inset-top));
+  right: 14px;
+  border: 0;
+  cursor: pointer;
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  color: var(--ink);
+  background: var(--cream);
+  padding: 8px 10px 7px;
+  box-shadow:
+    0 -4px 0 0 var(--ink),
+    0 4px 0 0 var(--ink),
+    -4px 0 0 0 var(--ink),
+    4px 0 0 0 var(--ink),
+    inset 0 -4px 0 0 var(--cream-dark),
+    0 8px 0 0 rgba(0, 0, 0, 0.45);
+}
+.music-btn:active { translate: 0 4px; }
+.music-btn.on { background: var(--gold); }
+.music-btn.on .music-icon { display: inline-block; animation: bop 0.36s steps(2) infinite; }
+.music-btn:not(.on) .music-icon { opacity: 0.5; }
+
+/* not found */
+.nope { text-align: center; }
+.nope-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+.nope .note { min-height: 0; }
+
+/* ================= KEYFRAMES (all stepped) ================= */
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-6px, 2px); }
+  50% { transform: translate(6px, -2px); }
+  75% { transform: translate(-4px, -2px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes shatter {
+  0% { clip-path: inset(0 0 0 0); opacity: 1; transform: scale(1); }
+  100% { clip-path: inset(50% 0 50% 0); opacity: 0; transform: scale(1.15); }
+}
+@keyframes unroll {
+  from { clip-path: inset(-10px -20px 100% -10px); }
+  to { clip-path: inset(-10px -20px -20px -10px); }
+}
+@keyframes pop {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes bop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
